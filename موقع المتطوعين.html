@@ -1,0 +1,1070 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" href="data:," />
+    <title>موقع المتطوعين — صناع الحياة الفيوم</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800;900&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+      :root {
+        --blue: #014976;
+        --blue-deep: #012e4d;
+        --blue-night: #011f36;
+        --blue-light: #0a6cad;
+        --orange: #fbae42;
+        --orange-deep: #f59e1b;
+        --white: #ffffff;
+        --ink-on-blue: #eaf4fb;
+        --muted-on-blue: rgba(234, 244, 251, 0.72);
+        --glass-bg: rgba(255, 255, 255, 0.09);
+        --glass-border: rgba(255, 255, 255, 0.28);
+        --radius-big: 50px;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+
+      body {
+        margin: 0;
+        font-family: "Cairo", "Alexandria", system-ui, sans-serif;
+        color: var(--ink-on-blue);
+        background:
+          radial-gradient(1100px 600px at 85% -10%, rgba(125, 184, 224, 0.38), transparent 60%),
+          radial-gradient(900px 550px at 8% 110%, rgba(10, 108, 173, 0.35), transparent 55%),
+          linear-gradient(180deg, #4a90c2 0%, #2f77ad 24%, #0a6cad 46%, var(--blue) 68%, var(--blue-deep) 88%, var(--blue-night) 100%);
+        min-height: 100vh;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* ---------- خلفية متحركة ---------- */
+      .bg-shapes { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+      .layer { position: absolute; inset: -30px; will-change: transform; }
+      .blob {
+        position: absolute; border-radius: 50%;
+        filter: blur(70px); opacity: 0.55;
+        animation: drift 18s ease-in-out infinite alternate;
+      }
+      .blob.b1 { width: 420px; height: 420px; background: #7db8e0; top: -120px; inset-inline-start: -100px; opacity: 0.5; }
+      .blob.b2 { width: 340px; height: 340px; background: #0a6cad; bottom: -140px; inset-inline-end: -80px; opacity: 0.55; animation-duration: 22s; }
+      .blob.b3 { width: 260px; height: 260px; background: #a8d2ee; top: 45%; inset-inline-start: 55%; opacity: 0.4; animation-duration: 26s; }
+      @keyframes drift {
+        from { transform: translate(0, 0) scale(1); }
+        to   { transform: translate(60px, 40px) scale(1.12); }
+      }
+      .floater {
+        position: absolute; color: rgba(255, 255, 255, 0.20);
+        animation: floaty 7s ease-in-out infinite;
+      }
+      .floater svg { display: block; }
+      .floater.f1 { top: 12%; inset-inline-start: 6%; animation-delay: 0s; color: rgba(190, 224, 245, 0.45); }
+      .floater.f2 { top: 22%; inset-inline-end: 8%; animation-delay: 1.4s; color: rgba(125, 184, 224, 0.55); }
+      .floater.f3 { bottom: 16%; inset-inline-start: 12%; animation-delay: 2.6s; color: rgba(168, 210, 238, 0.45); }
+      .floater.f4 { bottom: 26%; inset-inline-end: 5%; animation-delay: 0.8s; }
+      @keyframes floaty {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-16px) rotate(8deg); }
+      }
+
+      .wrap {
+        position: relative; z-index: 1;
+        max-width: 1180px; margin: 0 auto;
+        padding: 28px 18px 56px;
+      }
+
+      /* ---------- الترويسة ---------- */
+      .hero { text-align: center; padding: 26px 10px 8px; animation: rise 0.7s ease both; }
+      .hero-badge {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: rgba(251, 174, 66, 0.16);
+        border: 1px solid rgba(251, 174, 66, 0.55);
+        color: #ffd28a;
+        font-family: "Alexandria", "Cairo", sans-serif;
+        font-weight: 700; font-size: 0.95rem;
+        padding: 8px 20px; border-radius: 999px;
+        min-height: 40px;
+      }
+      .hero h1 {
+        font-family: "Alexandria", "Cairo", sans-serif;
+        font-weight: 900;
+        font-size: clamp(2rem, 6vw, 3.6rem);
+        line-height: 1.25; margin: 18px 0 10px; color: var(--white);
+        text-shadow: 0 2px 18px rgba(0, 25, 50, 0.35);
+      }
+      .hero h1 .accent { color: var(--orange); }
+      .hero p {
+        margin: 0 auto; max-width: 620px;
+        font-size: clamp(1rem, 2.6vw, 1.2rem);
+        color: var(--muted-on-blue); line-height: 1.9; font-weight: 500;
+      }
+      @keyframes rise {
+        from { opacity: 0; transform: translateY(18px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      /* ---------- اللوحة الزجاجية ---------- */
+      .glass {
+        background: linear-gradient(155deg, rgba(2, 84, 134, 0.68), rgba(1, 47, 77, 0.78));
+        border: 1px solid var(--glass-border);
+        border-radius: var(--radius-big);
+        backdrop-filter: blur(20px) saturate(1.3);
+        -webkit-backdrop-filter: blur(20px) saturate(1.3);
+        box-shadow: 0 30px 60px rgba(0, 20, 40, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      }
+
+      .builder {
+        margin-top: 30px; padding: 30px;
+        display: grid; grid-template-columns: 340px 1fr; gap: 30px;
+        animation: rise 0.7s ease 0.12s both;
+      }
+
+      /* ---------- عناصر التحكم ---------- */
+      .controls h2 {
+        font-family: "Alexandria", "Cairo", sans-serif;
+        font-size: 1.35rem; font-weight: 800; color: var(--white);
+        margin: 4px 0 6px;
+      }
+      .controls .sub { color: var(--muted-on-blue); font-size: 0.95rem; line-height: 1.8; margin: 0 0 20px; }
+
+      .field { margin-bottom: 18px; }
+      .field label {
+        display: block; font-weight: 700; font-size: 0.95rem;
+        color: var(--white); margin-bottom: 8px;
+      }
+      .field input[type="text"] {
+        width: 100%; min-height: 52px;
+        padding: 12px 18px;
+        font-family: inherit; font-size: 1.05rem; font-weight: 600;
+        color: var(--white);
+        background: rgba(255, 255, 255, 0.10);
+        border: 1.5px solid rgba(255, 255, 255, 0.30);
+        border-radius: 50px; outline: none;
+        transition: border-color 0.2s, background 0.2s;
+      }
+      .field input[type="text"]::placeholder { color: rgba(255, 255, 255, 0.45); font-weight: 500; }
+      .field input[type="text"]:focus {
+        border-color: var(--orange);
+        background: rgba(255, 255, 255, 0.16);
+      }
+
+      .photo-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 52px; padding: 12px 18px;
+        font-family: inherit; font-size: 1rem; font-weight: 800;
+        border-radius: 50px; border: none; cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+        text-decoration: none; text-align: center;
+      }
+      .btn:active { transform: scale(0.97); }
+      @media (hover: hover) {
+        .btn:hover { transform: translateY(-2px); }
+        .share-btn:hover { transform: translateY(-2px); }
+        .ticket { transition: box-shadow 0.3s ease; }
+        .ticket:hover { box-shadow: 0 26px 54px rgba(0, 15, 30, 0.45); }
+      }
+      .btn-ghost {
+        background: rgba(255, 255, 255, 0.12); color: var(--white);
+        border: 1.5px solid rgba(255, 255, 255, 0.35);
+      }
+      .btn-ghost:hover { background: rgba(255, 255, 255, 0.20); }
+      .btn-orange {
+        background: linear-gradient(135deg, var(--orange), var(--orange-deep));
+        color: #3a2400;
+        box-shadow: 0 12px 26px rgba(251, 174, 66, 0.35);
+      }
+      .btn-orange:hover { box-shadow: 0 16px 32px rgba(251, 174, 66, 0.5); }
+      .btn-orange:disabled { opacity: 0.55; cursor: wait; box-shadow: none; }
+      .btn-blue {
+        background: var(--white); color: var(--blue);
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.20);
+      }
+
+      .zoom-row { display: none; margin-top: 16px; }
+      .zoom-row.visible { display: block; }
+      .zoom-row label { display: block; font-weight: 700; font-size: 0.9rem; color: var(--white); margin-bottom: 6px; }
+      .zoom-row input[type="range"] { width: 100%; min-height: 36px; accent-color: var(--orange); cursor: pointer; }
+      .zoom-hint { font-size: 0.82rem; color: var(--muted-on-blue); margin: 2px 0 0; line-height: 1.7; }
+
+      .actions { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
+      .actions .btn { width: 100%; font-size: 1.05rem; min-height: 56px; }
+
+      /* ---------- منطقة المعاينة ---------- */
+      .preview-col { min-width: 0; }
+      .preview-head {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        margin: 4px 2px 14px;
+      }
+      .preview-head h2 {
+        font-family: "Alexandria", "Cairo", sans-serif;
+        font-size: 1.2rem; font-weight: 800; color: var(--white); margin: 0;
+      }
+      .live-dot {
+        display: inline-flex; align-items: center; gap: 7px;
+        font-size: 0.85rem; font-weight: 700; color: var(--orange);
+      }
+      .live-dot::before {
+        content: ""; width: 9px; height: 9px; border-radius: 50%;
+        background: var(--orange);
+        animation: pulse 1.6s ease-in-out infinite;
+      }
+      @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.8); } }
+
+      .ticket-zone { container-type: inline-size; }
+
+      /* ---------- التذكرة (ستايل التصميم المرجعي: جسم أبيض + إطار كحلي سميك) ---------- */
+      .ticket {
+        position: relative;
+        width: 100%; aspect-ratio: 2126 / 1160;
+        border-radius: 3.4cqw;
+        padding: 1.7cqw;
+        background: linear-gradient(150deg, #02507f 0%, var(--blue) 45%, var(--blue-deep) 100%);
+        box-shadow: 0 18px 40px rgba(0, 15, 30, 0.38);
+        font-family: "Cairo", "Alexandria", sans-serif;
+      }
+      .ticket-inner {
+        position: relative; height: 100%;
+        background: var(--white);
+        border-radius: 2.2cqw;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 31% 69%;
+        color: var(--blue-deep);
+      }
+      /* خط الفصل المنقّط بين الكعب والقسم الرئيسي */
+      .ticket-perf {
+        position: absolute; top: 3.4cqw; bottom: 3.4cqw; inset-inline-start: 31%;
+        border-inline-start: 0.32cqw dashed rgba(1, 73, 118, 0.42);
+        z-index: 3; pointer-events: none;
+      }
+      /* القصّتان نصف الدائريتين عند خط الفصل */
+      .ticket-notch {
+        position: absolute; z-index: 3; pointer-events: none;
+        width: 4.6cqw; height: 4.6cqw; border-radius: 50%;
+        background: var(--blue);
+        inset-inline-start: 31%;
+      }
+      .ticket-notch.top { top: 0; transform: translate(50%, -50%); }
+      .ticket-notch.bottom { bottom: 0; transform: translate(50%, 50%); }
+
+      /* كعب التذكرة — اليمين في الاتجاه العربي: الصورة والاسم والبيانات */
+      .ticket-stub {
+        position: relative; z-index: 2;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 1.4cqw; padding: 1.6cqw 1.6cqw;
+        text-align: center;
+      }
+      .photo-frame {
+        position: relative;
+        width: 15.8cqw; aspect-ratio: 1 / 1; flex: none;
+        border-radius: 2.4cqw;
+        overflow: hidden;
+        background: #edf3f7;
+        border: 0.32cqw solid var(--orange);
+        box-shadow: 0 0 0 0.7cqw rgba(1, 73, 118, 0.07), 0 1.2cqw 2.6cqw rgba(1, 40, 70, 0.16);
+        touch-action: none;
+      }
+      .photo-frame img {
+        position: absolute; inset: 0;
+        width: 100%; height: 100%; object-fit: cover;
+        transform-origin: center center;
+        display: none; user-select: none; -webkit-user-drag: none;
+      }
+      .photo-frame.has-photo img { display: block; }
+      .photo-placeholder {
+        position: absolute; inset: 0;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6cqw;
+        color: rgba(1, 73, 118, 0.45);
+      }
+      .photo-frame.has-photo .photo-placeholder { display: none; }
+      .photo-placeholder svg { width: 4.6cqw; height: 4.6cqw; opacity: 0.65; }
+      .photo-placeholder span { font-size: 1.2cqw; font-weight: 600; line-height: 1.4; padding: 0 0.8cqw; }
+      .ticket-name {
+        font-family: "Alexandria", "Cairo", sans-serif;
+        font-weight: 800; font-size: 1.95cqw; line-height: 1.25;
+        color: var(--blue);
+        max-width: 100%;
+        padding: 0 0.4cqw;
+      }
+      /* صفوف بيانات الكعب: عنوان كحلي وقيمة برتقالية وأيقونة برتقالية */
+      .stub-rows {
+        width: 100%;
+        display: flex; flex-direction: column; gap: 1.2cqw;
+        margin-top: 0.4cqw;
+        padding-top: 1.3cqw;
+        border-top: 1px solid rgba(1, 73, 118, 0.12);
+      }
+      .stub-row {
+        display: flex; align-items: center; justify-content: space-between; gap: 1cqw;
+        padding: 0 0.5cqw;
+      }
+      .stub-texts { display: flex; flex-direction: column; align-items: flex-start; gap: 0.05cqw; text-align: start; line-height: 1.2; }
+      .stub-label {
+        font-family: "Alexandria", "Cairo", sans-serif;
+        font-weight: 700; font-size: 1.3cqw; color: var(--blue-deep);
+      }
+      .stub-value {
+        font-weight: 700; font-size: 1.38cqw; color: var(--orange-deep);
+        white-space: nowrap;
+      }
+      .stub-value.ltr { direction: ltr; unicode-bidi: embed; }
+      .stub-icon { flex: none; display: flex; }
+      .stub-icon svg { width: 3.2cqw; height: 3.2cqw; display: block; }
+
+      /* القسم الرئيسي — شمال التذكرة: الكلام */
+      .ticket-main {
+        position: relative; z-index: 1;
+        display: flex; flex-direction: column; justify-content: center; align-items: center;
+        gap: 3cqw;
+        padding: 2.2cqw 2.6cqw;
+        padding-inline-start: 3.8cqw;
+        overflow: hidden;
+        text-align: center;
+      }
+      /* رسم خطي خفيف في الخلفية زي التصميم المرجعي */
+      .line-art {
+        position: absolute; z-index: 0;
+        inset-inline-end: -1.5cqw; bottom: -1cqw;
+        width: 36cqw; height: auto;
+        pointer-events: none;
+      }
+      .ticket-main > *:not(.line-art) { position: relative; z-index: 1; }
+
+      .ticket-top-row {
+        display: flex; align-items: flex-start; justify-content: center; gap: 2.5cqw;
+        width: 100%;
+      }
+      .org-line {
+        display: flex; align-items: center; justify-content: center; gap: 0.9cqw;
+        flex: 1; min-width: 0;
+        font-family: "Alexandria", "Cairo", sans-serif;
+        color: var(--blue);
+        text-align: center;
+      }
+      .org-line .org-mark {
+        width: 2.9cqw; height: 2.9cqw; flex: none;
+        border-radius: 0.9cqw;
+        background: var(--orange);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .org-line .org-mark svg { width: 2cqw; height: 2cqw; }
+      .org-texts { display: flex; flex-direction: column; align-items: center; gap: 0.15cqw; min-width: 0; }
+      .org-name { font-weight: 700; font-size: 1.42cqw; line-height: 1.3; white-space: nowrap; }
+      .org-sub { font-size: 1.12cqw; font-weight: 500; line-height: 1.3; color: rgba(1, 58, 95, 0.58); white-space: nowrap; }
+
+      /* العنوان: كحلي + جزء أبيض فوق ضربة فرشاة برتقالية */
+      .ticket-headline {
+        margin: 0;
+        font-family: "Alexandria", "Cairo", sans-serif;
+        font-weight: 800; color: var(--blue);
+        line-height: 1.5;
+      }
+      .ticket-headline .line { display: block; font-size: 2.55cqw; }
+      .ticket-headline .line + .line { margin-top: 1cqw; }
+      .brush {
+        position: relative; display: inline-block;
+        padding: 0.15cqw 2.5cqw 0.5cqw;
+        transform: rotate(-1.3deg);
+      }
+      .brush > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      .brush > span { position: relative; color: var(--white); }
+
+      .ticket-bottom-row { display: flex; align-items: center; justify-content: center; width: 100%; }
+      .ticket-capsule {
+        flex: none; width: 100%; max-width: 94%; margin: 0;
+        background: linear-gradient(135deg, var(--blue) 0%, var(--blue-deep) 100%);
+        color: var(--white);
+        font-family: "Aref Ruqaa", "Cairo", serif;
+        font-size: 0.68cqw; font-weight: 400; line-height: 1.9; text-align: center;
+        padding: 0.6cqw 1.2cqw; border-radius: 999px;
+        box-shadow: 0 0.8cqw 2cqw rgba(1, 40, 70, 0.25);
+      }
+
+      .preview-note {
+        margin: 14px 2px 0; font-size: 0.9rem; color: var(--muted-on-blue); line-height: 1.8;
+      }
+
+      /* ---------- صندوق المشاركة (بيظهر بعد توليد الصورة) ---------- */
+      .share-box {
+        margin-top: 22px; padding: 22px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 28px;
+        text-align: center;
+        animation: rise 0.5s ease both;
+      }
+      .share-box[hidden] { display: none; }
+      .share-box h3 {
+        font-family: "Alexandria", "Cairo", sans-serif;
+        font-size: 1.2rem; font-weight: 800; color: var(--white);
+        margin: 0 0 6px;
+      }
+      .share-box p { margin: 0 0 16px; font-size: 0.92rem; color: var(--muted-on-blue); line-height: 1.8; }
+      .share-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+      .share-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 48px; padding: 10px 20px;
+        font-family: inherit; font-size: 0.95rem; font-weight: 800;
+        color: var(--white);
+        border: none; border-radius: 999px; cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      }
+      .share-btn:active { transform: scale(0.96); }
+      .share-btn:disabled { opacity: 0.55; cursor: wait; }
+      .share-btn svg { width: 20px; height: 20px; fill: var(--white); flex: none; }
+      .share-btn.wa { background: #1faa55; box-shadow: 0 10px 22px rgba(31, 170, 85, 0.30); }
+      .share-btn.fb { background: #1877f2; box-shadow: 0 10px 22px rgba(24, 119, 242, 0.30); }
+      .share-btn.ig { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); box-shadow: 0 10px 22px rgba(220, 39, 103, 0.30); }
+      .share-btn.li { background: #0a66c2; box-shadow: 0 10px 22px rgba(10, 102, 194, 0.30); }
+      .share-btn.primary {
+        background: linear-gradient(135deg, var(--orange), var(--orange-deep));
+        color: #3a2400;
+        box-shadow: 0 10px 22px rgba(251, 174, 66, 0.35);
+        flex: 1 1 100%;
+      }
+      .share-btn.primary svg { fill: #3a2400; }
+      .share-hint {
+        margin: 14px 0 0; font-size: 0.92rem; font-weight: 700;
+        color: #ffd28a; line-height: 1.8;
+      }
+      .share-hint[hidden] { display: none; }
+
+      footer {
+        text-align: center; margin-top: 34px;
+        color: var(--muted-on-blue); font-size: 0.92rem; line-height: 1.9;
+      }
+      footer .foot-hash { color: var(--orange); font-weight: 800; font-family: "Alexandria", "Cairo", sans-serif; }
+
+      /* ---------- تنبيه ---------- */
+      .toast {
+        position: fixed; bottom: 22px; inset-inline: 0; z-index: 50;
+        display: flex; justify-content: center; pointer-events: none;
+        padding: 0 16px;
+      }
+      .toast span {
+        background: var(--white); color: var(--blue-deep);
+        font-weight: 800; font-size: 0.95rem;
+        padding: 13px 26px; border-radius: 999px;
+        box-shadow: 0 16px 36px rgba(0, 10, 25, 0.4);
+        opacity: 0; transform: translateY(14px);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+        max-width: 100%; text-align: center;
+      }
+      .toast.show span { opacity: 1; transform: translateY(0); }
+
+      .visually-hidden {
+        position: absolute; width: 1px; height: 1px; overflow: hidden;
+        clip: rect(0 0 0 0); white-space: nowrap;
+      }
+
+      /* ---------- موبايل ---------- */
+      @media (max-width: 860px) {
+        .builder { grid-template-columns: 1fr; padding: 22px; border-radius: 36px; gap: 24px; }
+        .wrap { padding: 18px 12px 44px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .blob, .floater, .hero, .builder, .live-dot::before { animation: none !important; }
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- أشكال الخلفية المتحركة -->
+    <div class="bg-shapes" aria-hidden="true">
+      <div class="layer layer-back">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="blob b3"></div>
+      </div>
+      <div class="layer layer-front">
+      <div class="floater f1">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4c.9-1.3 2.3-2.4 4.3-2.4 3.4 0 5.3 3.6 3.7 6.7C19.5 16.1 12 21 12 21z" transform="scale(0.92) translate(1,0)"/></svg>
+      </div>
+      <div class="floater f2">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M3 12h18"/></svg>
+      </div>
+      <div class="floater f3">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.2L21 9.3l-5 4.3 1.6 6.4L12 16.7 6.4 20 8 13.6 3 9.3l6.6-1.1z"/></svg>
+      </div>
+      <div class="floater f4">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>
+      </div>
+      </div>
+    </div>
+
+    <main class="wrap">
+      <header class="hero">
+        <span class="hero-badge">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          اليوم العالمي للتطوع — ٥ ديسمبر
+        </span>
+        <h1>ذكرى تطوّعك <span class="accent">تستاهل تتحفظ</span></h1>
+        <p>اكتب اسمك، ارفع صورتك، واعمل تذكرة تذكارية بشكل حلو يعبّر عن أثرك — جاهزة تتحفظ عندك أو تتنشر وتفرّح بيها غيرك.</p>
+      </header>
+
+      <section class="glass builder" aria-label="صانع تذكرة المتطوع">
+        <!-- التحكم -->
+        <div class="controls">
+          <h2>اعمل تذكرتك</h2>
+          <p class="sub">كل حاجة بتتظبط على طول في المعاينة اللي جنبك، ولما تخلّص حمّلها صورة بجودة عالية.</p>
+
+          <div class="field">
+            <label for="nameInput">اسم المتطوع</label>
+            <input type="text" id="nameInput" placeholder="مثال: أحمد محمد" maxlength="30" autocomplete="name" />
+          </div>
+
+          <div class="field">
+            <label>صورتك</label>
+            <div class="photo-btns">
+              <label class="btn btn-ghost" for="uploadInput" role="button" tabindex="0">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+                ارفع صورة
+              </label>
+              <label class="btn btn-ghost" for="cameraInput" role="button" tabindex="0">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                اتصوّر دلوقتي
+              </label>
+            </div>
+            <input class="visually-hidden" type="file" id="uploadInput" accept="image/*" />
+            <input class="visually-hidden" type="file" id="cameraInput" accept="image/*" capture="user" />
+
+            <div class="zoom-row" id="zoomRow">
+              <label for="zoomInput">تكبير الصورة</label>
+              <input type="range" id="zoomInput" min="1" max="2.5" step="0.01" value="1" />
+              <p class="zoom-hint">اسحب الصورة جوه الإطار عشان تظبط مكانها، واستخدم المؤشر للتكبير.</p>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-orange" id="downloadBtn" type="button">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+              حمّل التذكرة صورة
+            </button>
+            <button class="btn btn-blue" id="resetBtn" type="button">ابدأ من جديد</button>
+          </div>
+        </div>
+
+        <!-- المعاينة -->
+        <div class="preview-col">
+          <div class="preview-head">
+            <h2>معاينة التذكرة</h2>
+            <span class="live-dot">بتتحدث مباشرة</span>
+          </div>
+
+          <div class="ticket-zone">
+            <!-- ================= التذكرة ================= -->
+            <article class="ticket" id="ticket" aria-label="تذكرة المتطوع التذكارية">
+              <div class="ticket-inner">
+              <!-- كعب التذكرة (اليمين): الصورة والاسم والتاريخ ورقم التذكرة -->
+              <div class="ticket-stub">
+                <div class="photo-frame" id="photoFrame">
+                  <img id="ticketPhoto" alt="صورة المتطوع" />
+                  <div class="photo-placeholder">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-3.9 0-9 2-9 5v3h18v-3c0-3-5.1-5-9-5z" transform="translate(0,-1)"/></svg>
+                    <span>صورتك هنا</span>
+                  </div>
+                </div>
+                <div class="ticket-name" id="ticketName">اسم المتطوع</div>
+
+                <div class="stub-rows">
+                  <div class="stub-row">
+                    <div class="stub-texts">
+                      <span class="stub-label">التاريخ</span>
+                      <span class="stub-value" id="ticketDate">—</span>
+                    </div>
+                    <span class="stub-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="17" rx="3.5" fill="#fbae42"/><rect x="2.5" y="4.5" width="19" height="5.5" rx="2.75" fill="#f59e1b"/><g fill="#ffffff"><circle cx="7.5" cy="14" r="1.5"/><circle cx="12" cy="14" r="1.5"/><circle cx="16.5" cy="14" r="1.5"/><circle cx="7.5" cy="18" r="1.5"/><circle cx="12" cy="18" r="1.5"/><circle cx="16.5" cy="18" r="1.5"/></g><rect x="6.5" y="2" width="2.6" height="5" rx="1.3" fill="#014976"/><rect x="14.9" y="2" width="2.6" height="5" rx="1.3" fill="#014976"/></svg>
+                    </span>
+                  </div>
+                  <div class="stub-row">
+                    <div class="stub-texts">
+                      <span class="stub-label">رقم التذكرة</span>
+                      <span class="stub-value ltr" id="ticketNo">—</span>
+                    </div>
+                    <span class="stub-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><g transform="rotate(-30 12 12)"><path d="M3 8.5v-2A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a3.25 3.25 0 0 0 0 6.5v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17v-2a3.25 3.25 0 0 0 0-6.5z" fill="#fbae42" stroke="#014976" stroke-width="1.1"/><line x1="14.5" y1="7.5" x2="14.5" y2="16.5" stroke="#014976" stroke-width="1.1" stroke-dasharray="2 2"/></g></svg>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- القسم الرئيسي (الشمال): الكلام -->
+              <div class="ticket-main">
+                <!-- رسم خطي خفيف في الخلفية: محطة وعمود نور بساعة وولاد بيجروا -->
+                <svg class="line-art" viewBox="0 0 640 460" fill="none" stroke="#014976" stroke-opacity="0.13" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M452 52q10-11 20 0q10-11 20 0"/>
+                  <path d="M520 84q7-8 14 0q7-8 14 0"/>
+                  <path d="M28 152L148 84l120 68"/>
+                  <path d="M14 152h268"/>
+                  <path d="M38 170h220"/>
+                  <path d="M58 380V246a24 24 0 0 1 48 0v134"/>
+                  <path d="M188 380V246a24 24 0 0 1 48 0v134"/>
+                  <path d="M126 380V214a21 21 0 0 1 42 0v166"/>
+                  <path d="M20 380h252M20 398h252"/>
+                  <path d="M330 138v260"/>
+                  <circle cx="330" cy="102" r="31"/>
+                  <path d="M330 102V85M330 102l13 8"/>
+                  <path d="M306 150q24 12 48 0"/>
+                  <path d="M428 352h124M428 330h124M444 352v28M536 352v28M444 330v22M536 330v22"/>
+                  <circle cx="452" cy="298" r="14"/>
+                  <path d="M438 288q14-14 30-4M440 284q-4-10 4-16"/>
+                  <path d="M452 312q-3 24-13 42M439 354q-15 12-30 14M439 354q3 17-3 29"/>
+                  <path d="M446 322q-19-7-27-22M458 320q15-13 27-15"/>
+                  <circle cx="548" cy="290" r="14"/>
+                  <path d="M548 304q2 25 12 42M560 346q17 6 25 19M560 346q-2 19 4 31"/>
+                  <path d="M542 314q-17-15-29-18M554 312q17-9 29-7"/>
+                  <path d="M292 398h330" stroke-dasharray="2 14"/>
+                  <path d="M36 420q6-12 12 0M52 420q6-12 12 0M580 420q6-12 12 0"/>
+                </svg>
+
+                <div class="ticket-top-row">
+                  <div class="org-line">
+                    <span class="org-mark" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="#014976"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </span>
+                    <span class="org-texts">
+                      <span class="org-name">صناع الحياة الفيوم</span>
+                      <span class="org-sub">اليوم العالمي للتطوع</span>
+                    </span>
+                  </div>
+                </div>
+
+                <h3 class="ticket-headline">
+                  <span class="line">كل مجهود وكل وقت</span>
+                  <span class="line"><span class="brush"><svg viewBox="0 0 300 96" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="brushGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbae42"/><stop offset="1" stop-color="#f59e1b"/></linearGradient></defs><path d="M10 22C70 9 170 5 288 13c9 16 7 40-2 60C190 86 84 88 14 77 3 60 3 39 10 22z" fill="url(#brushGrad)"/></svg><span>بيدوم أثره</span></span></span>
+                  <span class="line">حكايات بتغيّر حياة</span>
+                </h3>
+
+                <div class="ticket-bottom-row">
+                  <p class="ticket-capsule">كل وقت وكل مجهود بيكون حلو بوجودك يا صنعاوي ✨</p>
+                </div>
+              </div>
+
+              <div class="ticket-perf" aria-hidden="true"></div>
+              <span class="ticket-notch top" aria-hidden="true"></span>
+              <span class="ticket-notch bottom" aria-hidden="true"></span>
+              </div>
+            </article>
+            <!-- ================= نهاية التذكرة ================= -->
+          </div>
+
+          <p class="preview-note">التذكرة بتتحفظ كصورة PNG بجودة عالية، مناسبة للمشاركة على السوشيال ميديا أو الطباعة.</p>
+
+          <!-- المشاركة: بتظهر بعد توليد صورة التذكرة -->
+          <div class="share-box" id="shareBox" hidden>
+            <h3>تذكرتك جاهزة 🎉 شاركها وفرّح غيرك</h3>
+            <p>دوّس زرار المنصة اللي عايزها وهتفتح قائمة مشاركة موبايلك والصورة جاهزة فيها لوحدها — اختار نفس المنصة من القائمة، والصورة بس هي اللي هتتسلّم لها، من غير لينكات ولا كلام. المنصات مبتسمحش للمواقع تبعت الصورة جوه التطبيق مباشرة، فاختيار اسمها من قائمة المشاركة هو الطريقة الرسمية لإرسال الصورة لها.</p>
+            <div class="share-btns">
+              <button class="share-btn primary" type="button" data-share="image">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>
+                مشاركة الصورة
+              </button>
+              <button class="share-btn wa" type="button" data-share="whatsapp">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                واتساب
+              </button>
+              <button class="share-btn fb" type="button" data-share="facebook">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                فيسبوك
+              </button>
+              <button class="share-btn ig" type="button" data-share="instagram">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                إنستجرام
+              </button>
+              <button class="share-btn li" type="button" data-share="linkedin">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+                لينكدإن
+              </button>
+            </div>
+            <p class="share-hint" id="shareHint" hidden></p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div>اتعملت بحب لكل متطوع بيزرع أثر ويمشي 💙</div>
+        <div class="foot-hash">#صناع_الحياة_الفيوم</div>
+      </footer>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span></div>
+
+    <script>
+      var nameInput = document.getElementById("nameInput");
+      var ticketName = document.getElementById("ticketName");
+      var ticketDate = document.getElementById("ticketDate");
+      var ticketNo = document.getElementById("ticketNo");
+      var shareBox = document.getElementById("shareBox");
+      var photoFrame = document.getElementById("photoFrame");
+      var ticketPhoto = document.getElementById("ticketPhoto");
+      var uploadInput = document.getElementById("uploadInput");
+      var cameraInput = document.getElementById("cameraInput");
+      var zoomRow = document.getElementById("zoomRow");
+      var zoomInput = document.getElementById("zoomInput");
+      var downloadBtn = document.getElementById("downloadBtn");
+      var resetBtn = document.getElementById("resetBtn");
+      var toast = document.getElementById("toast");
+      var toastText = document.getElementById("toastText");
+
+      /* التاريخ: تاريخ اليوم تلقائيًا بالأرقام زي التصميم المرجعي */
+      function renderDate() {
+        try {
+          var fmt = new Intl.DateTimeFormat("ar-EG", {
+            day: "2-digit", month: "2-digit", year: "numeric"
+          });
+          ticketDate.textContent = fmt.format(new Date());
+        } catch (e) {
+          var d = new Date();
+          ticketDate.textContent = d.getFullYear() + "/" + (d.getMonth() + 1) + "/" + d.getDate();
+        }
+      }
+      renderDate();
+
+      /* رقم التذكرة: بيتميّز لكل تذكرة وبيثبت طول الجلسة */
+      var ticketNumber = "SV-" + Math.floor(1000 + Math.random() * 9000);
+      ticketNo.textContent = ticketNumber;
+
+      /* تنبيه صغير بدل النوافذ المنبثقة */
+      var toastTimer = null;
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 3200);
+      }
+
+      /* الاسم بيتحدث مباشرة */
+      nameInput.addEventListener("input", function () {
+        var v = nameInput.value.trim();
+        ticketName.textContent = v === "" ? "اسم المتطوع" : v;
+      });
+
+      /* تحريك وتكبير الصورة جوه الإطار */
+      var scale = 1, posX = 0, posY = 0;
+      function applyTransform() {
+        ticketPhoto.style.transform = "translate(" + posX + "px, " + posY + "px) scale(" + scale + ")";
+      }
+      zoomInput.addEventListener("input", function () {
+        scale = parseFloat(zoomInput.value);
+        applyTransform();
+      });
+
+      var dragging = false, startX = 0, startY = 0, baseX = 0, baseY = 0;
+      photoFrame.addEventListener("pointerdown", function (e) {
+        if (!photoFrame.classList.contains("has-photo")) return;
+        dragging = true; startX = e.clientX; startY = e.clientY; baseX = posX; baseY = posY;
+        photoFrame.setPointerCapture(e.pointerId);
+      });
+      photoFrame.addEventListener("pointermove", function (e) {
+        if (!dragging) return;
+        posX = baseX + (e.clientX - startX);
+        posY = baseY + (e.clientY - startY);
+        applyTransform();
+      });
+      ["pointerup", "pointercancel"].forEach(function (ev) {
+        photoFrame.addEventListener(ev, function () { dragging = false; });
+      });
+
+      /* قصّ الصورة من المنتصف لمربع بنفس نسبة أبعاد إطار الصورة في التذكرة (بحد أقصى 1200px)
+         قبل ما تتحط كمصدر: كده المعاينة والتصدير بيستخدموا نفس الصورة المربعة الجاهزة،
+         ومكتبة التصدير (html2canvas) اللي بتتجاهل object-fit: cover مش هتمدّد الصورة أبدًا */
+      function cropPhotoToSquare(dataUrl, done) {
+        var img = new Image();
+        img.onload = function () {
+          try {
+            var w = img.naturalWidth, h = img.naturalHeight;
+            var side = Math.min(w, h);
+            if (!side) { done(dataUrl); return; }
+            var out = Math.min(side, 1200);
+            var canvas = document.createElement("canvas");
+            canvas.width = out; canvas.height = out;
+            var ctx = canvas.getContext("2d");
+            ctx.drawImage(img, (w - side) / 2, (h - side) / 2, side, side, 0, 0, out, out);
+            done(canvas.toDataURL("image/jpeg", 0.92));
+          } catch (e) { done(dataUrl); }
+        };
+        img.onerror = function () { done(dataUrl); };
+        img.src = dataUrl;
+      }
+
+      /* قراءة الصورة من الموبايل أو الكاميرا */
+      function handleFile(input) {
+        var file = input.files && input.files[0];
+        if (!file) return;
+        if (!file.type || file.type.indexOf("image/") !== 0) {
+          showToast("اختار ملف صورة من فضلك");
+          return;
+        }
+        var reader = new FileReader();
+        reader.onload = function () {
+          cropPhotoToSquare(reader.result, function (croppedUrl) {
+            ticketPhoto.src = croppedUrl;
+            photoFrame.classList.add("has-photo");
+            scale = 1; posX = 0; posY = 0;
+            zoomInput.value = "1";
+            applyTransform();
+            zoomRow.classList.add("visible");
+            showToast("الصورة اتحطت في التذكرة ✅ حرّكها وكبّرها زي ما تحب");
+          });
+        };
+        reader.readAsDataURL(file);
+        input.value = "";
+      }
+      uploadInput.addEventListener("change", function () { handleFile(uploadInput); });
+      cameraInput.addEventListener("change", function () { handleFile(cameraInput); });
+
+      /* توليد صورة التذكرة مرة واحدة — للتنزيل والمشاركة معًا */
+      var lastFile = null;      /* ملف الـ PNG الجاهز للمشاركة */
+      var lastDataUrl = null;   /* نفس الصورة كرابط للتنزيل */
+      var generating = false;
+
+      function fileBaseName() {
+        var safeName = (nameInput.value.trim() || "متطوع").replace(/[\\/:*?"<>|]/g, "").trim();
+        return "تذكرة-" + safeName + ".png";
+      }
+
+      function generateTicketImage() {
+        if (typeof html2canvas === "undefined") {
+          return Promise.reject(new Error("lib-loading"));
+        }
+        var ticket = document.getElementById("ticket");
+
+        /* نستنى تحميل كل الخطوط الأول (خصوصًا رقعة الكبسولة) عشان التصدير يرسمها بشكلها الصحيح مش بخط احتياطي */
+        var fontsReady = Promise.resolve();
+        if (document.fonts) {
+          var fontLoads = [];
+          if (document.fonts.load) {
+            fontLoads.push(document.fonts.load('400 40px "Aref Ruqaa"'));
+            fontLoads.push(document.fonts.load('700 40px "Aref Ruqaa"'));
+            fontLoads.push(document.fonts.load('800 40px "Alexandria"'));
+            fontLoads.push(document.fonts.load('700 40px "Cairo"'));
+            fontLoads.push(document.fonts.load('800 40px "Cairo"'));
+          }
+          fontsReady = Promise.all(fontLoads).then(function () {
+            return document.fonts.ready;
+          }).catch(function () {});
+        }
+
+        /* نتأكد إن صورة المتطوع اتفكّت بالكامل من الملف الأصلي (من غير أي ضغط) قبل الالتقاط */
+        var photoReady = Promise.resolve();
+        if (photoFrame.classList.contains("has-photo") && ticketPhoto.src && ticketPhoto.decode) {
+          photoReady = ticketPhoto.decode().catch(function () {});
+        }
+
+        return fontsReady.then(function () { return photoReady; }).then(function () {
+          /* دقة التصدير: نستهدف عرض 2400px على الأقل مهما كان حجم التذكرة على الشاشة (مهم على الموبايل) */
+          var rect = ticket.getBoundingClientRect();
+          var scale = Math.max(3, window.devicePixelRatio || 1);
+          if (rect.width > 0) scale = Math.max(scale, 2400 / rect.width);
+          scale = Math.min(scale, 6);
+          return html2canvas(ticket, {
+            scale: scale,
+            backgroundColor: null,
+            useCORS: true,
+            logging: false,
+            onclone: function (clonedDoc, clonedEl) {
+              /* صورة المتطوع في نسخة التصدير: نثبّت أبعادها على أبعاد الإطار بالظبط عشان متتمدّدش */
+              var frame = clonedEl.querySelector(".photo-frame");
+              var cimg = clonedEl.querySelector(".photo-frame img");
+              if (frame && cimg && frame.classList.contains("has-photo")) {
+                cimg.style.width = "100%";
+                cimg.style.height = "100%";
+                cimg.style.objectFit = "cover";
+                cimg.style.display = "block";
+              }
+              /* مساحة إضافية تحت نص الكبسولة في نسخة التصدير بس، عشان نزلات حروف الرقعة تبان كاملة جوه الكبسولة */
+              var cap = clonedEl.querySelector(".ticket-capsule");
+              if (cap && clonedDoc.defaultView) {
+                try {
+                  var cs = clonedDoc.defaultView.getComputedStyle(cap);
+                  var pb = parseFloat(cs.paddingBottom) || 0;
+                  var fs = parseFloat(cs.fontSize) || 0;
+                  cap.style.lineHeight = "2.05";
+                  cap.style.paddingBottom = (pb + fs * 0.5) + "px";
+                } catch (e) {}
+              }
+            }
+          });
+        }).then(function (canvas) {
+          lastDataUrl = canvas.toDataURL("image/png");
+          return new Promise(function (resolve) {
+            if (canvas.toBlob) {
+              canvas.toBlob(function (blob) {
+                lastFile = blob ? new File([blob], fileBaseName(), { type: "image/png" }) : null;
+                resolve();
+              }, "image/png");
+            } else {
+              lastFile = null;
+              resolve();
+            }
+          });
+        });
+      }
+
+      function downloadLastImage() {
+        if (!lastDataUrl) return;
+        var link = document.createElement("a");
+        link.download = fileBaseName();
+        link.href = lastDataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
+      /* تنزيل التذكرة كصورة PNG عالية الجودة + إظهار أزرار المشاركة */
+      downloadBtn.addEventListener("click", function () {
+        if (generating) return;
+        var original = downloadBtn.innerHTML;
+        generating = true;
+        downloadBtn.disabled = true;
+        downloadBtn.textContent = "بنجهّز صورتك…";
+        generateTicketImage().then(function () {
+          downloadLastImage();
+          shareBox.hidden = false;
+          showToast("التذكرة اتحملت 🎉 دلوقتي تقدر تشاركها من الأزرار اللي ظهرت");
+        }).catch(function (err) {
+          if (err && err.message === "lib-loading") {
+            showToast("مكتبة إنشاء الصورة لسه بتتحمّل، جرّب تاني بعد ثواني");
+          } else {
+            showToast("حصلت مشكلة أثناء إنشاء الصورة، جرّب تاني");
+          }
+        }).finally(function () {
+          generating = false;
+          downloadBtn.disabled = false;
+          downloadBtn.innerHTML = original;
+        });
+      });
+
+      /* ---------- المشاركة: ملف الصورة نفسه، من غير لينكات ولا نص ---------- */
+      /* كل الأزرار بتسلّم ملف صورة التذكرة نفسه لقائمة مشاركة الموبايل
+         (Web Share API بالملفات) — من غير عنوان ولا نص ولا رابط. اختيار
+         اسم المنصة من القائمة هو اللي بيبعت الصورة لها هي: المنصات
+         (واتساب وفيسبوك وإنستجرام ولينكدإن) معندهاش رابط ويب رسمي
+         لاستقبال صورة مباشرة، فدي الطريقة الوحيدة والرسمية من أي موقع. */
+      var SHARE_LABELS = {
+        whatsapp: "واتساب", facebook: "فيسبوك", instagram: "إنستجرام", linkedin: "لينكدإن"
+      };
+
+      function shareImageFile() {
+        if (lastFile && navigator.canShare && navigator.canShare({ files: [lastFile] })) {
+          navigator.share({ files: [lastFile] }).then(function () {
+            showToast("اتشاركت الصورة 🎉");
+          }).catch(function (err) {
+            if (err && err.name === "AbortError") return; /* المستخدم قفل قائمة المشاركة بنفسه */
+            downloadLastImage();
+            showToast("الصورة اتحملت عندك — شاركها من معرض الصور 📸");
+          });
+          return;
+        }
+        downloadLastImage();
+        showToast("الصورة اتحملت عندك — شاركها من معرض الصور 📸");
+      }
+
+      function shareTo(network, btn) {
+        /* نكتب للمستخدم اسم المنصة اللي اختارها عشان يختار نفس الاسم من
+           قائمة المشاركة اللي هتفتح — كده الصورة بتروح للمنصة دي هي،
+           مش لأول تطبيق تقترحه القائمة */
+        var hint = document.getElementById("shareHint");
+        if (hint) {
+          if (network !== "image" && SHARE_LABELS[network]) {
+            hint.textContent = "اخترت " + SHARE_LABELS[network] + " — من القائمة اللي هتفتح اختار «" + SHARE_LABELS[network] + "» عشان الصورة تتبعت له هو.";
+            hint.hidden = false;
+          } else {
+            hint.hidden = true;
+          }
+        }
+        var run = function () { shareImageFile(); };
+        /* لو ملف الصورة لسه متولّدش، نولّده الأول وبعدين نشاركه */
+        if (!lastFile && !generating) {
+          generating = true;
+          btn.disabled = true;
+          generateTicketImage().then(function () {
+            generating = false;
+            btn.disabled = false;
+            run();
+          }).catch(function () {
+            generating = false;
+            btn.disabled = false;
+            showToast("حصلت مشكلة أثناء إنشاء الصورة، جرّب تاني");
+          });
+          return;
+        }
+        if (!generating) run();
+      }
+
+      var shareBtns = document.querySelectorAll(".share-btn");
+      shareBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          shareTo(btn.getAttribute("data-share"), btn);
+        });
+      });
+
+      /* ---------- بارالاكس خفيف: أشكال الخلفية بتتحرك مع الماوس أو إمالة الموبايل ---------- */
+      (function () {
+        var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduceMotion) return;
+        var back = document.querySelector(".layer-back");
+        var front = document.querySelector(".layer-front");
+        if (!back || !front) return;
+        var tx = 0, ty = 0, cx = 0, cy = 0;
+        function loop() {
+          cx += (tx - cx) * 0.06;
+          cy += (ty - cy) * 0.06;
+          back.style.transform = "translate(" + (cx * 12).toFixed(2) + "px," + (cy * 12).toFixed(2) + "px)";
+          front.style.transform = "translate(" + (cx * 26).toFixed(2) + "px," + (cy * 26).toFixed(2) + "px)";
+          requestAnimationFrame(loop);
+        }
+        requestAnimationFrame(loop);
+        window.addEventListener("mousemove", function (e) {
+          tx = (e.clientX / window.innerWidth - 0.5) * 2;
+          ty = (e.clientY / window.innerHeight - 0.5) * 2;
+        }, { passive: true });
+        function onTilt(e) {
+          if (e.gamma == null || e.beta == null) return;
+          tx = Math.max(-1, Math.min(1, e.gamma / 30));
+          ty = Math.max(-1, Math.min(1, (e.beta - 45) / 30));
+        }
+        if (window.DeviceOrientationEvent) {
+          if (typeof DeviceOrientationEvent.requestPermission === "function") {
+            /* آيفون بيحتاج إذن — بنطلبه مع أول لمسة */
+            window.addEventListener("pointerdown", function ask() {
+              window.removeEventListener("pointerdown", ask);
+              DeviceOrientationEvent.requestPermission().then(function (res) {
+                if (res === "granted") window.addEventListener("deviceorientation", onTilt);
+              }).catch(function () {});
+            });
+          } else {
+            window.addEventListener("deviceorientation", onTilt);
+          }
+        }
+      })();
+
+      /* إعادة تعيين */
+      resetBtn.addEventListener("click", function () {
+        nameInput.value = "";
+        ticketName.textContent = "اسم المتطوع";
+        ticketPhoto.removeAttribute("src");
+        photoFrame.classList.remove("has-photo");
+        zoomRow.classList.remove("visible");
+        shareBox.hidden = true;
+        lastFile = null; lastDataUrl = null;
+        ticketNumber = "SV-" + Math.floor(1000 + Math.random() * 9000);
+        ticketNo.textContent = ticketNumber;
+        scale = 1; posX = 0; posY = 0; zoomInput.value = "1";
+        applyTransform();
+        nameInput.focus();
+        showToast("بدأنا من جديد — مستنيين صورتك 😊");
+      });
+    </script>
+  </body>
+</html>
